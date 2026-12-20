@@ -3,8 +3,12 @@ name: Build & Test Mixall
 on:
   push:
     branches: [ main ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
+
+permissions:
+  contents: write
 
 jobs:
   build-and-test:
@@ -74,3 +78,18 @@ jobs:
       - name: Fail job if tests failed
         if: steps.run_tests.outcome == 'failure'
         run: exit 1
+
+      - name: Package release archive
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_NAME="${GITHUB_REF#refs/tags/}"
+          tar -czf "mixall-${TAG_NAME}-linux-x86_64.tar.gz" mixall stdlib/ README.md LICENSE
+
+      - name: Attach compiler binaries to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            mixall
+            mixall-*-linux-x86_64.tar.gz
+          generate_release_notes: true
