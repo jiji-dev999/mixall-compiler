@@ -1,5 +1,10 @@
 # `.mixall` Programming Language (`.mxa`)
 
+[![Build & Test Mixall](https://github.com/jiji-dev999/mixall-compiler/actions/workflows/ci.yml/badge.svg)](https://github.com/jiji-dev999/mixall-compiler/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/jiji-dev999/mixall-compiler?include_prereleases&label=release)](https://github.com/jiji-dev999/mixall-compiler/releases)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+![Tests](https://img.shields.io/badge/tests-135%20passing-brightgreen)
+
 **`.mixall`** is a programming language and compiler written in C11 with an **original, unified syntax** designed to target multiple execution runtimes (`native`, `jvm`, `dotnet`, `python`, `wasm`) from a single codebase—eliminating the cognitive load of context-switching in multi-layer projects.
 
 Rather than abstracting away runtime semantics, `.mixall` decouples **syntax** from **execution targets and memory models** via explicit `@target` and `@mode` attributes, using `native` (C ABI) as the central interoperability hub with compile-time glue generation.
