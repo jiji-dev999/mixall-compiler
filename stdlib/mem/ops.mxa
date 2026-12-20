@@ -1,0 +1,55 @@
+
+unit MemoryOperations @target(native) @mode(unsafe, static_types) {
+
+    // Copy memory regions. The regions must not overlap.
+    define memory_copy(
+        destination: *void,
+        source: *void,
+        size: u64
+    ) :: *void {
+        return sys_memory_copy(
+            destination,
+            source,
+            size
+        );
+    }
+
+    // Move memory regions. Overlapping regions are allowed.
+    define memory_move(
+        destination: *void,
+        source: *void,
+        size: u64
+    ) :: *void {
+        return sys_memory_move(
+            destination,
+            source,
+            size
+        );
+    }
+
+    // Fill a memory region with a byte value.
+    define memory_set(
+        destination: *void,
+        value: i32,
+        size: u64
+    ) :: *void {
+        return sys_memory_set(
+            destination,
+            value,
+            size
+        );
+    }
+
+    // Compare two memory regions.
+    define memory_compare(
+        first: *void,
+        second: *void,
+        size: u64
+    ) :: i32 {
+        return sys_memory_compare(
+            first,
+            second,
+            size
+        );
+    }
+}

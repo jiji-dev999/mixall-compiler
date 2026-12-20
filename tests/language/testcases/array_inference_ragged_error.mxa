@@ -1,0 +1,11 @@
+unit ArrayInferenceRaggedError @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let matrix = [
+            [1, 2],
+            [3]
+        ];
+
+        return 0;
+    }
+}

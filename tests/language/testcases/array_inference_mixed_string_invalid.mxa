@@ -1,0 +1,10 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let values = [
+            "Hello",
+            42
+        ];
+
+        return 0;
+    }
+}

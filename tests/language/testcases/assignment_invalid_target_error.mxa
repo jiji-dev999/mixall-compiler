@@ -1,0 +1,7 @@
+unit InvalidAssignmentTarget @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        10 = 20;
+        return 0;
+    }
+}

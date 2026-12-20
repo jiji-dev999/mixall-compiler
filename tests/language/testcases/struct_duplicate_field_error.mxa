@@ -1,0 +1,12 @@
+
+unit StructDuplicateField @target(native) @mode(unsafe, static_types) {
+    struct Player {
+        id: i32,
+        health: i32,
+        id: i64
+    }
+
+    define main() :: i32 {
+        return 0;
+    }
+}

@@ -1,0 +1,8 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute(x: i32) :: i32 {
+        while (x) {
+            return 1;
+        }
+        return 0;
+    }
+}

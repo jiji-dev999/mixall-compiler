@@ -1,0 +1,14 @@
+unit core @target(native) {
+    define get_number() :: i32 {
+        return 10;
+    }
+
+    define main() :: i32 {
+        let numbers = [
+            get_number() + 5,
+            get_number() * 2
+        ];
+
+        return numbers[0];
+    }
+}

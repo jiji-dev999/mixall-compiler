@@ -1,0 +1,12 @@
+unit array_inference_nested_index_valid @target(native) {
+    define main() :: i32 {
+        let matrix = [
+            [1, 2],
+            [3, 4]
+        ];
+
+        let value: i32 = matrix[1][0];
+
+        return value;
+    }
+}

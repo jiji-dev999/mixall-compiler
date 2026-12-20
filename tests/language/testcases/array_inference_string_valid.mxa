@@ -1,0 +1,11 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let messages = [
+            "Hello",
+            "Mixall",
+            "Programming"
+        ];
+
+        return 0;
+    }
+}

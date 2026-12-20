@@ -1,0 +1,11 @@
+unit EnumDuplicateVariant @target(native) @mode(unsafe, static_types) {
+    enum Color {
+        Red,
+        Green,
+        Red
+    }
+
+    define main() :: i32 {
+        return 0;
+    }
+}

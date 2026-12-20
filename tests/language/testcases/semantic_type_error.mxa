@@ -1,0 +1,7 @@
+
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute(x: i32) :: i32 {
+        let result: i32 = 3.14;
+        return result;
+    }
+}

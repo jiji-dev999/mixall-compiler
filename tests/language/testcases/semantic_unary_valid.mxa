@@ -1,0 +1,13 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute(x: i32) :: i32 {
+        let negative = -x;
+        let literal = -5;
+        let flag = !true;
+
+        if flag {
+            return negative;
+        }
+
+        return literal;
+    }
+}

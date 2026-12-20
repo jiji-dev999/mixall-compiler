@@ -1,0 +1,37 @@
+unit FileSystemRuntimeTest @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        let path: *void = "/tmp/mixall_fs_runtime_test.txt" as *void;
+        let wfd: i32 = filesystem_create_file(path);
+        if wfd < 0 {
+            return 1;
+        }
+
+        let msg: string = "Hello Mixall FS";
+        let written: i64 = file_write(wfd, msg as *void, 15);
+        file_close(wfd);
+        if written != 15 {
+            return 2;
+        }
+
+        if filesystem_path_accessible(path) != 1 {
+            return 3;
+        }
+
+        let rfd: i32 = filesystem_open_read(path);
+        if rfd < 0 {
+            return 4;
+        }
+
+        let buf: *void = memory_allocate_zeroed(32, 1);
+        let read_bytes: i64 = file_read(rfd, buf, 15);
+        file_close(rfd);
+
+        let ok: bool = read_bytes == 15 && str_equals(buf as string, "Hello Mixall FS");
+        memory_release(buf);
+
+        if !ok {
+            return 5;
+        }
+        return 0;
+    }
+}

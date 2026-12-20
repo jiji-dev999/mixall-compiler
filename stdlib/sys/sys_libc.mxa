@@ -1,0 +1,121 @@
+
+unit SysLibC @target(native) @mode(unsafe, static_types) {
+
+    // Memory allocation
+
+    extern "C" define malloc(size: u64) :: *void;
+
+    extern "C" define calloc(
+        count: u64,
+        size: u64
+    ) :: *void;
+
+    extern "C" define realloc(
+        pointer: *void,
+        size: u64
+    ) :: *void;
+
+    extern "C" define free(pointer: *void);
+
+    // Memory operations
+
+    extern "C" define memcpy(
+        destination: *void,
+        source: *void,
+        size: u64
+    ) :: *void;
+
+    extern "C" define memmove(
+        destination: *void,
+        source: *void,
+        size: u64
+    ) :: *void;
+
+    extern "C" define memset(
+        destination: *void,
+        value: i32,
+        size: u64
+    ) :: *void;
+
+    extern "C" define memcmp(
+        first: *void,
+        second: *void,
+        size: u64
+    ) :: i32;
+
+    // Low-level input/output
+
+    extern "C" define read(
+        fd: i32,
+        buffer: *void,
+        count: u64
+    ) :: i64;
+
+    extern "C" define write(
+        fd: i32,
+        buffer: *void,
+        count: u64
+    ) :: i64;
+
+    extern "C" define open(
+        path: *void,
+        flags: i32,
+        mode: i32
+    ) :: i32;
+
+    extern "C" define close(fd: i32) :: i32;
+
+    extern "C" define strlen(s: string) :: u64;
+
+    extern "C" define putchar(c: i32) :: i32;
+
+    // Time operations
+
+    extern "C" define time(timestamp: *i64) :: i64;
+
+    extern "C" define clock() :: i64;
+
+    extern "C" define difftime(
+        end_time: i64,
+        start_time: i64
+    ) :: f64;
+
+    extern "C" define sleep(seconds: u32) :: u32;
+
+    // Integer mathematics
+
+    extern "C" define abs(value: i32) :: i32;
+
+    extern "C" define labs(value: i64) :: i64;
+
+    // Floating-point mathematics
+
+    extern "C" define fabs(value: f64) :: f64;
+
+    extern "C" define fabsf(value: f32) :: f32;
+
+    extern "C" define sqrt(value: f64) :: f64;
+
+    extern "C" define sqrtf(value: f32) :: f32;
+
+    extern "C" define pow(
+        base: f64,
+        exponent: f64
+    ) :: f64;
+
+    extern "C" define powf(
+        base: f32,
+        exponent: f32
+    ) :: f32;
+
+    extern "C" define sin(value: f64) :: f64;
+
+    extern "C" define cos(value: f64) :: f64;
+
+    extern "C" define tan(value: f64) :: f64;
+
+    extern "C" define log(value: f64) :: f64;
+
+    extern "C" define exp(value: f64) :: f64;
+
+}

@@ -1,0 +1,70 @@
+name: Build & Test Mixall
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install LLVM and build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential llvm-dev clang
+
+      - name: Build Mixall compiler
+        run: |
+          gcc -std=c11 -Wall -Wextra -Wpedantic -I src $(llvm-config --cflags) \
+              src/main.c src/compiler.c src/parser.c src/ast.c src/ast_printer.c \
+              src/lexer.c src/semantic.c src/monomorph.c src/semantic_model.c \
+              src/ir_builder.c src/ir.c src/backend.c src/backend_llvm.c \
+              $(llvm-config --ldflags --libs core native nativecodegen --system-libs) \
+              -o mixall
+
+      - name: Upload compiled Mixall binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: mixall-compiler-linux-x64
+          path: mixall
+
+      - name: Run test suite
+        id: run_tests
+        continue-on-error: true
+        run: |
+          chmod +x tests/tools/test-runner.sh tests/tools/build-test.sh
+          ./tests/tools/test-runner.sh
+
+      - name: Upload test summary report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results-summary
+          path: reports/test-results.tsv
+
+      - name: Collect logs for failed tests only
+        if: steps.run_tests.outcome == 'failure'
+        run: |
+          mkdir -p failed-logs
+          awk -F'\t' 'NR>1 && $8=="FAIL" {print $1}' reports/test-results.tsv | while read -r id; do
+            if [ -f "reports/logs/${id}.log" ]; then
+              cp "reports/logs/${id}.log" "failed-logs/"
+            fi
+          done
+
+      - name: Upload failed test logs
+        if: steps.run_tests.outcome == 'failure'
+        uses: actions/upload-artifact@v4
+        with:
+          name: failed-test-logs
+          path: failed-logs/
+
+      - name: Fail job if tests failed
+        if: steps.run_tests.outcome == 'failure'
+        run: exit 1

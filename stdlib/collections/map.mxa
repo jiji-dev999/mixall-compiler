@@ -1,0 +1,201 @@
+unit std_map @target(native) @mode(unsafe, static_types) {
+    struct MapEntry<K, V> {
+        key: K,
+        value: V,
+        occupied: bool,
+        deleted: bool
+    }
+
+    struct HashMap<K, V> {
+        entries: *MapEntry<K, V>,
+        len: u64,
+        cap: u64
+    }
+
+    define map_new<K, V>() :: HashMap<K, V> {
+        let initial_cap: u64 = 16;
+        let bytes: u64 = initial_cap * size_of<MapEntry<K, V>>();
+        let raw: *void = memory_allocate(bytes);
+        let entries: *MapEntry<K, V> = raw as *MapEntry<K, V>;
+
+        let i: u64 = 0;
+        while i < initial_cap {
+            entries[i].occupied = false;
+            entries[i].deleted = false;
+            i += 1;
+        }
+
+        return HashMap<K, V> {
+            entries: entries,
+            len: 0,
+            cap: initial_cap
+        };
+    }
+
+    define map_hash_i64(key: i64) :: u64 {
+        let x: u64 = key as u64;
+        x = (x * 11400714819323198485) + 1;
+        return x;
+    }
+
+    define map_insert_hashed<K, V>(m: *HashMap<K, V>, hash: u64, key: K, value: V) {
+        let cap: u64 = (*m).cap;
+        let idx: u64 = hash % cap;
+        let probes: u64 = 0;
+
+        while probes < cap {
+            if !(*m).entries[idx].occupied {
+                (*m).entries[idx].key = key;
+                (*m).entries[idx].value = value;
+                (*m).entries[idx].occupied = true;
+                (*m).entries[idx].deleted = false;
+                (*m).len = (*m).len + 1;
+                return;
+            }
+            if (*m).entries[idx].key == key {
+                (*m).entries[idx].value = value;
+                return;
+            }
+            idx = (idx + 1) % cap;
+            probes += 1;
+        }
+    }
+
+    define map_get_hashed<K, V>(m: *HashMap<K, V>, hash: u64, key: K, fallback: V) :: V {
+        let cap: u64 = (*m).cap;
+        if cap == 0 {
+            return fallback;
+        }
+        let idx: u64 = hash % cap;
+        let probes: u64 = 0;
+
+        while probes < cap {
+            if !(*m).entries[idx].occupied && !(*m).entries[idx].deleted {
+                return fallback;
+            }
+            if (*m).entries[idx].occupied && (*m).entries[idx].key == key {
+                return (*m).entries[idx].value;
+            }
+            idx = (idx + 1) % cap;
+            probes += 1;
+        }
+        return fallback;
+    }
+
+    define map_free<K, V>(m: *HashMap<K, V>) {
+        if (*m).entries != (0 as *MapEntry<K, V>) {
+            memory_release((*m).entries as *void);
+            (*m).entries = 0 as *MapEntry<K, V>;
+        }
+        (*m).len = 0;
+        (*m).cap = 0;
+    }
+
+    /* Specialized String-Keyed Map (StrMap<V>) for compiler symbol tables */
+    struct StrMapEntry<V> {
+        key: string,
+        value: V,
+        occupied: bool,
+        deleted: bool
+    }
+
+    struct StrMap<V> {
+        entries: *StrMapEntry<V>,
+        len: u64,
+        cap: u64
+    }
+
+    define strmap_new<V>() :: StrMap<V> {
+        let initial_cap: u64 = 32;
+        let bytes: u64 = initial_cap * size_of<StrMapEntry<V>>();
+        let raw: *void = memory_allocate(bytes);
+        let entries: *StrMapEntry<V> = raw as *StrMapEntry<V>;
+
+        let i: u64 = 0;
+        while i < initial_cap {
+            entries[i].occupied = false;
+            entries[i].deleted = false;
+            i += 1;
+        }
+
+        return StrMap<V> {
+            entries: entries,
+            len: 0,
+            cap: initial_cap
+        };
+    }
+
+    define strmap_insert<V>(m: *StrMap<V>, key: string, value: V) {
+        let cap: u64 = (*m).cap;
+        let idx: u64 = str_hash(key) % cap;
+        let probes: u64 = 0;
+
+        while probes < cap {
+            if !(*m).entries[idx].occupied {
+                (*m).entries[idx].key = key;
+                (*m).entries[idx].value = value;
+                (*m).entries[idx].occupied = true;
+                (*m).entries[idx].deleted = false;
+                (*m).len = (*m).len + 1;
+                return;
+            }
+            if str_equals((*m).entries[idx].key, key) {
+                (*m).entries[idx].value = value;
+                return;
+            }
+            idx = (idx + 1) % cap;
+            probes += 1;
+        }
+    }
+
+    define strmap_get<V>(m: *StrMap<V>, key: string, fallback: V) :: V {
+        let cap: u64 = (*m).cap;
+        if cap == 0 {
+            return fallback;
+        }
+        let idx: u64 = str_hash(key) % cap;
+        let probes: u64 = 0;
+
+        while probes < cap {
+            if !(*m).entries[idx].occupied && !(*m).entries[idx].deleted {
+                return fallback;
+            }
+            if (*m).entries[idx].occupied && str_equals((*m).entries[idx].key, key) {
+                return (*m).entries[idx].value;
+            }
+            idx = (idx + 1) % cap;
+            probes += 1;
+        }
+        return fallback;
+    }
+
+    define strmap_contains<V>(m: *StrMap<V>, key: string) :: bool {
+        let cap: u64 = (*m).cap;
+        if cap == 0 {
+            return false;
+        }
+        let idx: u64 = str_hash(key) % cap;
+        let probes: u64 = 0;
+
+        while probes < cap {
+            if !(*m).entries[idx].occupied && !(*m).entries[idx].deleted {
+                return false;
+            }
+            if (*m).entries[idx].occupied && str_equals((*m).entries[idx].key, key) {
+                return true;
+            }
+            idx = (idx + 1) % cap;
+            probes += 1;
+        }
+        return false;
+    }
+
+    define strmap_free<V>(m: *StrMap<V>) {
+        if (*m).entries != (0 as *StrMapEntry<V>) {
+            memory_release((*m).entries as *void);
+            (*m).entries = 0 as *StrMapEntry<V>;
+        }
+        (*m).len = 0;
+        (*m).cap = 0;
+    }
+}

@@ -1,0 +1,19 @@
+unit FloatingPointRuntimeTest @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        let a: f64 = 10.5;
+        let b: f64 = 2.5;
+        let sum: f64 = a + b;
+        let prod: f64 = b * 4.0;
+
+        if sum != 13.0 {
+            return 1;
+        }
+        if prod != 10.0 {
+            return 2;
+        }
+        if !(a > b) || (a < b) {
+            return 3;
+        }
+        return 0;
+    }
+}

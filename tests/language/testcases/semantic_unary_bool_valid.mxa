@@ -1,0 +1,6 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute(flag: bool) :: bool {
+        let result = !flag;
+        return result;
+    }
+}

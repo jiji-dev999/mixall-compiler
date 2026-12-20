@@ -1,0 +1,27 @@
+unit NestedFieldAssignment @target(native) @mode(unsafe, static_types) {
+
+    struct Position {
+        x: i32,
+        y: i32
+    }
+
+    struct Player {
+        id: i32,
+        position: Position
+    }
+
+    define main() :: i32 {
+        let player: Player = Player {
+            id: 1,
+            position: Position {
+                x: 10,
+                y: 20
+            }
+        };
+
+        player.position.x = 50;
+        player.position.y = 100;
+
+        return player.position.x;
+    }
+}

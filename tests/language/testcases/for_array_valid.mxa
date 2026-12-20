@@ -1,0 +1,11 @@
+unit for_array_valid {
+    define main() :: i32 {
+        let values: [i32; 3] = [10, 20, 30];
+
+        for value in values {
+            let doubled = value * 2;
+        }
+
+        return 0;
+    }
+}

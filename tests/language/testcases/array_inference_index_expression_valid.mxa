@@ -1,0 +1,12 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let numbers = [10, 20, 30];
+        let values = [
+            numbers[0],
+            numbers[1],
+            numbers[2]
+        ];
+
+        return values[0];
+    }
+}

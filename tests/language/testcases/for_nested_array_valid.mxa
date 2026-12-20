@@ -1,0 +1,14 @@
+unit for_nested_array_valid {
+    define main() :: i32 {
+        let matrix: [[i32; 2]; 2] = [
+            [1, 2],
+            [3, 4]
+        ];
+
+        for row in matrix {
+            let first = row[0];
+        }
+
+        return 0;
+    }
+}

@@ -1,0 +1,6 @@
+unit array_initializer_element_type_error {
+    define main() :: i32 {
+        let values: [i32; 3] = [10, true, 30];
+        return 0;
+    }
+}

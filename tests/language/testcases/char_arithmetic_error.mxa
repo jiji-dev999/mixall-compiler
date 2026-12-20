@@ -1,0 +1,8 @@
+unit char_arithmetic_error {
+    define main() :: i32 {
+        let letter: char = 'A';
+        let result = letter + 1;
+
+        return 0;
+    }
+}

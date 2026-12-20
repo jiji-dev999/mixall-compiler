@@ -1,0 +1,6 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let values = [1 + 2, 3 * 4];
+        return values[0];
+    }
+}

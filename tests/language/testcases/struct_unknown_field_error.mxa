@@ -1,0 +1,11 @@
+
+unit StructUnknownField @target(native) @mode(unsafe, static_types) {
+    struct Player {
+        id: i32,
+        health: i32
+    }
+
+    define get_speed(player: Player) :: i32 {
+        return player.speed;
+    }
+}

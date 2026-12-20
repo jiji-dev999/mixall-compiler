@@ -1,0 +1,21 @@
+unit NestedStructMissingField @target(native) @mode(unsafe, static_types) {
+
+    struct Position {
+        x: i32,
+        y: i32
+    }
+
+    struct Player {
+        position: Position
+    }
+
+    define main() :: i32 {
+        let player: Player = Player {
+            position: Position {
+                x: 10
+            }
+        };
+
+        return 0;
+    }
+}

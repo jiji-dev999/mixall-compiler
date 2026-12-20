@@ -1,0 +1,28 @@
+unit core @target(native) {
+    struct Dimensions {
+        width: i32,
+        height: i32
+    }
+
+    struct Window {
+        dimensions: Dimensions
+    }
+
+    define main() :: i32 {
+        let dimensions: Dimensions = Dimensions {
+            width: 1920,
+            height: 1080
+        };
+
+        let window: Window = Window {
+            dimensions: dimensions
+        };
+
+        let sizes = [
+            window.dimensions.width,
+            window.dimensions.height
+        ];
+
+        return sizes[0];
+    }
+}

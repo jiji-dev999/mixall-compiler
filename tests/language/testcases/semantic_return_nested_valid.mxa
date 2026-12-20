@@ -1,0 +1,13 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute(flag: bool, value: i32) :: i32 {
+        if (flag) {
+            if (value > 0) {
+                return 1;
+            } else {
+                return 2;
+            }
+        } else {
+            return 3;
+        }
+    }
+}

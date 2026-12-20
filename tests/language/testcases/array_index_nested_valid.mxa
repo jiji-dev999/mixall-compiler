@@ -1,0 +1,10 @@
+unit ArrayIndexNestedValid @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let matrix: [[i32; 3]; 2];
+
+        let value: i32 = matrix[0][1];
+
+        return value;
+    }
+}

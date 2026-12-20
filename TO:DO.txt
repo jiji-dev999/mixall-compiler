@@ -1,0 +1,186 @@
+================================================================================
+                        MIXALL LANGUAGE - MASTER ROADMAP
+             "One Unified Syntax, Every Paradigm, Zero Context-Switch"
+================================================================================
+
+[✅] PHASE 1: CORE COMPILER PIPELINE (COMPLETED)
+--------------------------------------------------------------------------------
+[✓] Lexer & Tokenizer (Keywords, Literals, Operators, Escape Sequences)
+[✓] Pratt & Recursive Descent Parser (Units, Targets, Modes, Decls, Exprs, Stmts)
+[✓] Abstract Syntax Tree (AST) & AST Printer
+[✓] Semantic Analyzer & Separate SemanticModel (Type Checking, Scopes, Lvalues)
+[✓] Custom SSA Intermediate Representation (IR) + CFG & Dominance Verifier
+[✓] LLVM Backend (Native Executable & Object File Generation)
+[✓] C ABI Interoperability (`extern "C"`)
+
+[✅] PHASE 2: NATIVE CORE & GENERICS (COMPLETED)
+--------------------------------------------------------------------------------
+[✓] Primitive Types (i8..i64, u8..u64, f32, f64, bool, char, string, *void)
+[✓] Raw Pointers (*T), Address-Of (&x), Dereference (*p), Pointer Indexing (ptr[i])
+[✓] Pointer Arithmetic (ptr + offset, ptr - offset)
+[✓] Explicit Type Casting (`expr as Type`: Numeric, Pointer-to-Pointer, Int-to-Ptr, Str-to-Ptr)
+[✓] Compound Assignments (+=, -=, *=, /=)
+[✓] Structs, Fixed Arrays, Simple Enums (Variant Access `Enum::Variant`)
+[✓] Exhaustive Pattern Matching (`match` with literals, enums, and wildcard `_`)
+[✓] Control Flow (`if/else`, `while`, `for x in array`, `for i in start..end`, `break`, `continue`)
+[✓] Unsafe Blocks (`unsafe { ... }`)
+[✓] Compile-Time Generics via Monomorphization (`struct Box<T>`, `define fn<T>`)
+[✓] Multi-Syntax Compile-Time Intrinsics (`sizeof(T)` [C-style] & `size_of<T>()` [Rust-style])
+
+[✅] PHASE 3: STANDARD LIBRARY FOUNDATION (COMPLETED)
+--------------------------------------------------------------------------------
+[✓] `stdlib/sys/` (Linux syscalls & libc bindings: malloc, realloc, free, write, read, open, strlen)
+[✓] `stdlib/mem/` (Memory allocation, resize, release, copy, move, set, compare)
+[✓] `stdlib/io/` (stdio: `print`, `println`, `print_i32`, `print_i64`, `print_bool`, `print_char`, file & filesystem)
+[✓] `stdlib/time/` & `stdlib/math/` (Math & Time primitives)
+[✓] `stdlib/collections/option.mxa` (`Option<T>`: `some`, `none`, `option_is_some`, `option_unwrap_or`)
+[✓] `stdlib/collections/result.mxa` (`Result<T, E>`: `result_ok`, `result_err`, `result_is_ok`, `result_unwrap_or`)
+[✓] `stdlib/collections/vec.mxa` (`Vec<T>`: Dynamic growable array)
+[✓] `stdlib/collections/string_buf.mxa` (`StringBuf`, `str_equals`, `str_hash`)
+[✓] `stdlib/collections/map.mxa` (`HashMap<K, V>` & `StrMap<V>` via Open Addressing)
+
+================================================================================
+                        UPCOMING FEATURES & PARADIGMS
+================================================================================
+
+[ ] PHASE 4: ERGONOMICS, METHODS & EXPRESSIVE DATA TYPES (NEXT UP)
+--------------------------------------------------------------------------------
+[ ] Methods & Associated Functions (`impl Struct<T> { define push(&self, ...) }`, `Type::new()`)
+[ ] Auto-Referencing & Auto-Dereferencing on Method Calls (`vec.push(10)` -> `Vec__i32__push(&vec, 10)`)
+[ ] Universal Function Call Syntax (UFCS - D/Nim style: `x.fn(y)` resolves to `fn(x, y)`)
+[ ] Short-Circuit Logical Evaluation (`&&` and `||` branching in IRBuilder)
+[ ] Inclusive Ranges (`0..=10`), Stepped Ranges (`0..10 step 2`), and Reverse Ranges
+[ ] Tagged Unions / Sum Types (Enums with Payloads: `enum Option<T> { Some(T), None }`)
+[ ] Advanced Pattern Matching (Destructuring Structs/Enums in `match`, Match Guards `x if x > 0 =>`)
+[ ] Tuples & Destructuring (`let (a, b): (i32, string) = (1, "ok");`)
+[ ] String Interpolation (`$"Value is {x}"` / `f"Value is {x}"`)
+[ ] Automatic String Equality (`str1 == str2` & `str1 != str2` via content comparison)
+[ ] Default Function Arguments & Named Arguments (`fn(width: 100, height: 200)`)
+[ ] Operator Overloading (`impl Add for Vec2`, `[]`, `==`, `+`, `-`, `*`)
+[ ] Standard Input & Parsing (`stdin_read_line`, `parse_i64`, `parse_f64`, `format`)
+
+[ ] PHASE 5: MIXALL ARCHITECTURAL PILLARS (@mode, @target, bind)
+--------------------------------------------------------------------------------
+[ ] Unit Isolation & Module System (`bind unit.symbol`, `bind unit.*`, `bind unit as alias`)
+[ ] Visibility Modifiers (`pub`, `priv`, `internal`)
+[ ] Strict `@mode(unsafe)` Enforcement (Forbid raw pointers, `&`, `*`, `extern "C"` in safe units)
+[ ] `@mode(ownership)` (Rust-style Borrow Checker: Move semantics, `&T` shared, `&mut T` exclusive, Lifetimes)
+[ ] `@mode(gc)` (Go/Java/C#-style Garbage Collector / Reference Counting ARC runtime option)
+[ ] `@mode(arena)` (Region-based bulk memory allocation)
+[ ] `@mode(functional)` (Immutability by default, Pure functions check, Tail-Call Optimization)
+[ ] `@mode(dynamic_types)` & `any` Type (Python/JS-style dynamic boxing & runtime reflection)
+[ ] `@mode(gradual_types)` (TypeScript-style union types `i32 | string` & optional types `T?`)
+[ ] Project Configuration & Build System (`mixall.toml`, package manager, incremental compilation)
+
+[ ] PHASE 6: OBJECT-ORIENTED, FUNCTIONAL & SCRIPTING PARADIGMS
+--------------------------------------------------------------------------------
+[ ] Interfaces / Traits (`trait Printable { define print(&self); }`, `impl Printable for User`)
+[ ] Static & Dynamic Dispatch (Monomorphized Generics + `dyn Trait` VTables)
+[ ] OOP Mode (`@mode(oop)`: `class`, single inheritance, `virtual`/`override`, `super`, constructors)
+[ ] Closures & Lambdas (`|x, y| x + y`, `(x) => x * 2`, capturing environment)
+[ ] First-Class Function Types (`fn(i32, i32) :: i32`)
+[ ] Iterators & Functional Combinators (`map`, `filter`, `fold`, `reduce`, `collect`, `zip`)
+[ ] Generators & Coroutines (`yield`, `generator` functions)
+[ ] Error Handling Sugar (`try` / `?` propagation operator, `defer` statement [Go/Zig style])
+[ ] Null-Safety Operators (`?` optional chaining `user?.address?.city`, `??` null-coalescing)
+[ ] List / Dict Comprehensions (`[x * 2 for x in 0..10 if x % 2 == 0]`)
+[ ] Slices (`&[T]` fat pointers with `(ptr, len)` and runtime bounds checking)
+
+[ ] PHASE 7: CONCURRENCY, ASYNC & SYSTEMS PROGRAMMING
+--------------------------------------------------------------------------------
+[ ] Threads & Synchronization (`Thread::spawn`, `Mutex<T>`, `RwLock<T>`, `Atomic<T>`)
+[ ] Channels & Message Passing (Go/Rust style `chan<T>`, `send`, `recv`, `select`)
+[ ] Async / Await (`async define`, `await`, Futures / Event Loop)
+[ ] Actor Model (`@mode(actor)` Erlang/Elixir style lightweight actors & mailboxes)
+[ ] Inline Assembly (`asm!("...")` for x86_64 / ARM64)
+[ ] SIMD & Vector Types (`f32x4`, `i32x8` hardware intrinsics)
+[ ] Bitfields & Packed Structs (`@packed`, `@align(16)` for OS/Driver/Embedded dev)
+[ ] Compile-Time Code Execution (`comptime` [Zig style] & Hygienic Macros)
+
+[ ] PHASE 8: MULTI-TARGET BACKENDS & AUTO-BRIDGING (@target)
+--------------------------------------------------------------------------------
+[ ] `@target(native)` Optimization Passes & Cross-Compilation (Linux, Windows, macOS, PS4/FreeBSD, ARM64)
+[ ] `@target(wasm)` (WebAssembly Backend + JS Interop)
+[ ] `@target(python)` (CPython C-Extension / Bytecode Emitter + Auto-Bridge to `native`)
+[ ] `@target(jvm)` (JVM Bytecode / JNI Auto-Bridge to `native`)
+[ ] `@target(dotnet)` (CIL / P/Invoke Auto-Bridge to `native`)
+[ ] Automatic Cross-Target Marshaling (Zero-boilerplate FFI between units of different `@target`s)
+
+[ ] PHASE 9: TOOLING, DIAGNOSTICS & SELF-HOSTING
+--------------------------------------------------------------------------------
+[ ] Rich Compiler Diagnostics (Colored code snippets, line/column carets, "Did you mean?" hints)
+[ ] Mixall Language Server Protocol (`mixall-lsp` for VS Code / Neovim autocomplete & go-to-def)
+[ ] Code Formatter (`mixall fmt`) & Linter (`mixall lint`)
+[ ] Documentation Generator (`mixall doc`)
+[ ] Debug Info Generation (DWARF / PDB for GDB & LLDB debugging)
+[ ] SELF-HOSTING: Rewrite the Mixall Compiler in Mixall itself (`mixallc.mxa`)!
+================================================================================
+[ ] PHASE 10: METAPROGRAMMING, MACROS & REFLECTION (Lisp / Nim / Zig / D / C++)
+--------------------------------------------------------------------------------
+[ ] Declarative Pattern Macros (`macro_rules!` Rust-style)
+[ ] Procedural & AST Macros (Lisp / Nim / Elixir style code-as-data `quote` / `unquote`)
+[ ] Compile-Time Function Execution (`comptime` blocks & `const fn` evaluation)
+[ ] Compile-Time Reflection & Introspection (`@typeInfo(T)`, `@fieldsOf(T)`, `@hasField(T, "x")`)
+[ ] Runtime Reflection & RTTI (`TypeInfo`, dynamic field lookup, serialization metadata)
+[ ] Custom Attributes & Annotations (`@deprecated`, `@inline`, `@test`, `@derive(Debug, Clone, Eq)`)
+[ ] String Mixins & Code Generation (D-style `mixin("...")` evaluated at compile time)
+[ ] User-Defined Literals & Custom Operators (C++ / Swift / Haskell style `10_km`, `500_ms`, `<|>`)
+
+[ ] PHASE 11: ADVANCED TYPE SYSTEMS & FORMAL VERIFICATION (Haskell / Scala / Idris / Ada)
+--------------------------------------------------------------------------------
+[ ] Type Inference (Hindley-Milner / Bidirectional inference: `let x = 10;` without explicit type)
+[ ] Type Aliases & Newtypes (`type UserId = u64;`, `newtype Meters(f64);`)
+[ ] Associated Types & Higher-Kinded Types (`trait Monad<F<_>>`, `type Item;` inside traits)
+[ ] Generic Constraints / Type Bounds (`where T: Comparable + Printable`)
+[ ] Variadic Generics & Variadic Functions (`define log<Args...>(args: Args...)`)
+[ ] Algebraic Effects & Effect Handlers (Koka / OCaml 5 / Eff style `effect IO`, `handle ... with`)
+[ ] Dependent Types & Refinement Types (Idris / Liquid Haskell style `type NonZero = i32 where self != 0`)
+[ ] Design by Contract (`@requires(x > 0)`, `@ensures(result >= 0)`, `@invariant(...)` [Eiffel/Ada/SPARK])
+[ ] Linear & Affine Types (Use-once resources for file handles, sockets, and GPU buffers)
+[ ] Intersection & Union Types (`A & B`, `A | B`) + Flow-Sensitive Type Narrowing (TypeScript / Kotlin)
+
+[ ] PHASE 12: NICHE & SPECIALIZED PARADIGMS (Prolog / APL / Forth / Smalltalk / Julia)
+--------------------------------------------------------------------------------
+[ ] `@mode(logic)` — Logic & Constraint Programming (Prolog / Datalog style facts, rules, unification, backtracking)
+[ ] `@mode(array)` — Array-Oriented & Tensor Programming (APL / Julia / NumPy style broadcasting `A + B`, slicing, rank polymorphism)
+[ ] `@mode(dataflow)` — Reactive & Dataflow Programming (Signals, observables, automatic dependency recomputation)
+[ ] `@mode(stack)` — Concatenative / Stack-Based Mode (Forth / Factor style postfix pipelines)
+[ ] `@mode(gpu)` — GPU Compute Kernels & Shaders (CUDA / Metal / WebGPU / WGSL target emission)
+[ ] Multiple Dispatch (Julia-style runtime/compile-time dispatch on all argument types)
+[ ] Pipeline & Composition Operators (`x |> f |> g` [Elixir/F#], `f >> g` function composition)
+[ ] Currying & Partial Application (`let add5 = add(5, _);` [Haskell / Scala])
+[ ] Lazy Evaluation & Infinite Streams (`lazy let x = ...;`, infinite sequences)
+[ ] Pattern Matching on Strings, Regex, Slices & Binary Bit-Streams (Erlang/Elixir bit syntax `<<a:4, b:12>>`)
+
+[ ] PHASE 13: MEMORY, DETERMINISM & LOW-LEVEL CONTROL (Zig / Odin / Jai / C3)
+--------------------------------------------------------------------------------
+[ ] Custom Allocator Interface (`Allocator` passed implicitly via `@context` [Odin / Jai style])
+[ ] Explicit Lifetimes & Region Inference (`'a` lifetime annotations when `@mode(ownership)` is active)
+[ ] Destructors / RAII Hooks (`Drop` trait / `~Struct()` deterministic cleanup on scope exit)
+[ ] Move Constructors, Copy Semantics & Pinning (`Pin<T>` for self-referential structs)
+[ ] Zero-Initialization & Uninitialized Memory Control (`let x: [u8; 1024] = undefined;`)
+[ ] Custom Calling Conventions (`extern "stdcall"`, `"fastcall"`, `"sysv64"`, `"win64"`, `"interrupt"`, `"naked"`)
+[ ] Volatile Memory Access & Memory Barriers (`volatile_read`, `volatile_write`, `fence`)
+[ ] Endianness Control Types (`u32be`, `u32le`, `u64be`, `u64le` [Zig / Network protocols])
+[ ] Arbitrary Bit-Width Integers (`i1..i128`, `u1..u128`, `u3`, `i24` [Zig / LLVM native capability])
+
+[ ] PHASE 14: DISTRIBUTED, FAULT-TOLERANT & SANDBOXED SYSTEMS (Erlang / Wasm / Capability)
+--------------------------------------------------------------------------------
+[ ] Supervision Trees & "Let It Crash" Fault Tolerance (Erlang/OTP style process linking & restarts)
+[ ] Hot Code Reloading (Erlang / Jai style live code swapping without restarting state)
+[ ] Distributed Nodes & Location Transparency (Sending messages across network nodes seamlessly)
+[ ] Object-Capability Security (`@mode(sandbox)` — Deny filesystem/network access unless capability token is passed)
+[ ] Deterministic Replay & Time-Travel Debugging Support
+
+[ ] PHASE 15: EXPANDED STANDARD LIBRARY & ECOSYSTEM
+--------------------------------------------------------------------------------
+[ ] `stdlib/text/` (UTF-8 Strings, Unicode normalization, Regex engine, Formatters)
+[ ] `stdlib/data/` (JSON, TOML, YAML, XML, CSV, Binary/Protobuf serializers)
+[ ] `stdlib/net/` (TCP, UDP, Unix Sockets, HTTP/1.1 & HTTP/2, WebSockets, TLS)
+[ ] `stdlib/crypto/` (SHA-256, BLAKE3, AES-GCM, ChaCha20, Ed25519, CSPRNG)
+[ ] `stdlib/os/` (Processes, Pipes, Environment Variables, Signals, Dynamic Library Loading `dlopen`)
+[ ] `stdlib/sync/` (Atomics, Spinlocks, Condvars, Semaphores, ThreadPool, Work-Stealing Scheduler)
+[ ] `stdlib/simd/` (Portable SIMD vectors, Matrix math, Linear Algebra)
+[ ] `stdlib/test/` (Built-in Unit Testing, Property-Based Testing [QuickCheck], Fuzzing, Benchmarking)
+[ ] `stdlib/ffi/` (Automated C Header `.h` Importer — `bind c_header "stdio.h"`!)
+================================================================================

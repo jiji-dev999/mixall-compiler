@@ -1,0 +1,21 @@
+unit StructInitializer @target(native) @mode(unsafe, static_types) {
+    struct Player {
+        id: i32,
+        health: i32,
+        speed: f32
+    }
+
+    define get_health(player: Player) :: i32 {
+        return player.health;
+    }
+
+    define main() :: i32 {
+        let player: Player = Player {
+            id: 1,
+            health: 100,
+            speed: 5.5
+        };
+
+        return get_health(player);
+    }
+}

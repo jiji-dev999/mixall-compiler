@@ -1,0 +1,13 @@
+unit CompoundAssignmentValid @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let value: i32 = 10;
+
+        value += 5;
+        value -= 2;
+        value *= 3;
+        value /= 2;
+
+        return value;
+    }
+}

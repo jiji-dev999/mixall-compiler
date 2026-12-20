@@ -1,0 +1,10 @@
+unit ArrayIndexNegativeError @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let values: [i32; 5];
+
+        let value: i32 = values[-1];
+
+        return value;
+    }
+}

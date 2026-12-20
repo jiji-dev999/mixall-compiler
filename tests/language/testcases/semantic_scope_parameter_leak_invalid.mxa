@@ -1,0 +1,9 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define first(value: i32) :: i32 {
+        return value;
+    }
+
+    define second() :: i32 {
+        return value;
+    }
+}

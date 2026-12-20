@@ -1,0 +1,11 @@
+
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute(x: i32) :: i32 {
+        let result = x * 2;
+        if result >= 10 {
+            return result;
+        } else {
+            return 0;
+        }
+    }
+}

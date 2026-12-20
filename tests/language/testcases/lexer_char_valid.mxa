@@ -1,0 +1,10 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let first: char = 'A';
+        let second: char = '\n';
+        let third: char = '\'';
+        let fourth: char = '\\';
+
+        return 0;
+    }
+}

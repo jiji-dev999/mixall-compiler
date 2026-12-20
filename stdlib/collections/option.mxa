@@ -1,0 +1,31 @@
+unit std_option @target(native) @mode(unsafe, static_types) {
+    struct Option<T> {
+        has_value: bool,
+        value: T
+    }
+
+    define some<T>(val: T) :: Option<T> {
+        return Option<T> {
+            has_value: true,
+            value: val
+        };
+    }
+
+    define none<T>(zero_val: T) :: Option<T> {
+        return Option<T> {
+            has_value: false,
+            value: zero_val
+        };
+    }
+
+    define option_is_some<T>(opt: Option<T>) :: bool {
+        return opt.has_value;
+    }
+
+    define option_unwrap_or<T>(opt: Option<T>, fallback: T) :: T {
+        if opt.has_value {
+            return opt.value;
+        }
+        return fallback;
+    }
+}

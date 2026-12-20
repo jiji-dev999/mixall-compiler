@@ -1,0 +1,60 @@
+
+unit FileSystem @target(native) @mode(unsafe, static_types) {
+
+    // Open an existing file for reading.
+    define filesystem_open_read(path: *void) :: i32 {
+        return file_open(
+            path,
+            linux_open_read_only(),
+            0
+        );
+    }
+
+    // Create or truncate a file for writing.
+    define filesystem_create_file(path: *void) :: i32 {
+        let flags = linux_open_write_only()
+            | linux_open_create()
+            | linux_open_truncate();
+
+        return file_open(
+            path,
+            flags,
+            linux_mode_read_write()
+        );
+    }
+
+    // Open a file for appending.
+    define filesystem_open_append(path: *void) :: i32 {
+        let flags = linux_open_write_only()
+            | linux_open_create()
+            | linux_open_append();
+
+        return file_open(
+            path,
+            flags,
+            linux_mode_read_write()
+        );
+    }
+
+    // Open a file for both reading and writing.
+    define filesystem_open_read_write(path: *void) :: i32 {
+        return file_open(
+            path,
+            linux_open_read_write(),
+            0
+        );
+    }
+
+    // Check whether a path can be opened for reading.
+    define filesystem_path_accessible(path: *void) :: i32 {
+        let fd = filesystem_open_read(path);
+
+        if (fd < 0) {
+            return 0;
+        }
+
+        file_close(fd);
+
+        return 1;
+    }
+}

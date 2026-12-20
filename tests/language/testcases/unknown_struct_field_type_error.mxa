@@ -1,0 +1,9 @@
+unit core {
+    struct Person {
+        age: UnknownType
+    }
+
+    define main() :: i32 {
+        return 0;
+    }
+}

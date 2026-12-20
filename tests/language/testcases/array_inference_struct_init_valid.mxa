@@ -1,0 +1,21 @@
+unit core @target(native) {
+    struct Point {
+        x: i32,
+        y: i32
+    }
+
+    define main() :: i32 {
+        let points = [
+            Point {
+                x: 10,
+                y: 20
+            },
+            Point {
+                x: 30,
+                y: 40
+            }
+        ];
+
+        return points[0].x;
+    }
+}

@@ -1,0 +1,8 @@
+unit char_inference_valid {
+    define main() :: i32 {
+        let first = 'A';
+        let second = '\n';
+
+        return 0;
+    }
+}

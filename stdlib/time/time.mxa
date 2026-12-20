@@ -1,0 +1,31 @@
+unit StandardTime @target(native) @mode(unsafe, static_types) {
+
+    // Get the current Unix timestamp.
+    // The timestamp pointer receives the same value returned.
+    define time_now(timestamp: *i64) :: i64 {
+        return sys_time_now(timestamp);
+    }
+
+    // Calculate the difference between two timestamps in seconds.
+    define time_difference(
+        end_time: i64,
+        start_time: i64
+    ) :: f64 {
+        return sys_time_difference(
+            end_time,
+            start_time
+        );
+    }
+
+    // Get the CPU time consumed by the current process.
+    // The returned value is measured in clock ticks.
+    define time_process_clock() :: i64 {
+        return sys_clock();
+    }
+
+    // Suspend execution for the requested number of seconds.
+    // Returns the remaining seconds if interrupted.
+    define time_sleep(seconds: u32) :: u32 {
+        return sys_sleep(seconds);
+    }
+}

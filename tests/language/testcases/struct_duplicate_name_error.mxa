@@ -1,0 +1,14 @@
+
+unit StructDuplicateName @target(native) @mode(unsafe, static_types) {
+    struct Player {
+        id: i32
+    }
+
+    struct Player {
+        health: i32
+    }
+
+    define main() :: i32 {
+        return 0;
+    }
+}

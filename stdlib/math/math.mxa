@@ -1,0 +1,78 @@
+unit StandardMath @target(native) @mode(unsafe, static_types) {
+
+    // Integer absolute value.
+
+    define math_abs(value: i32) :: i32 {
+        return sys_math_abs(value);
+    }
+
+    define math_abs_i64(value: i64) :: i64 {
+        return sys_math_abs_i64(value);
+    }
+
+    // Floating-point absolute value.
+
+    define math_abs_f64(value: f64) :: f64 {
+        return sys_math_abs_f64(value);
+    }
+
+    define math_abs_f32(value: f32) :: f32 {
+        return sys_math_abs_f32(value);
+    }
+
+    // Square root.
+
+    define math_sqrt(value: f64) :: f64 {
+        return sys_math_sqrt(value);
+    }
+
+    define math_sqrt_f32(value: f32) :: f32 {
+        return sys_math_sqrt_f32(value);
+    }
+
+    // Power.
+
+    define math_power(
+        base: f64,
+        exponent: f64
+    ) :: f64 {
+        return sys_math_power(
+            base,
+            exponent
+        );
+    }
+
+    define math_power_f32(
+        base: f32,
+        exponent: f32
+    ) :: f32 {
+        return sys_math_power_f32(
+            base,
+            exponent
+        );
+    }
+
+    // Trigonometric functions.
+
+    define math_sin(value: f64) :: f64 {
+        return sys_math_sin(value);
+    }
+
+    define math_cos(value: f64) :: f64 {
+        return sys_math_cos(value);
+    }
+
+    define math_tan(value: f64) :: f64 {
+        return sys_math_tan(value);
+    }
+
+    // Logarithm and exponential.
+
+    define math_log(value: f64) :: f64 {
+        return sys_math_log(value);
+    }
+
+    define math_exp(value: f64) :: f64 {
+        return sys_math_exp(value);
+    }
+}

@@ -1,0 +1,38 @@
+unit MapRuntimeTest @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        // 1. Test HashMap<i64, i64>
+        let m: HashMap<i64, i64> = map_new<i64, i64>();
+        let k1: i64 = 100;
+        let k2: i64 = 200;
+
+        map_insert_hashed<i64, i64>(&m, map_hash_i64(k1), k1, 555);
+        map_insert_hashed<i64, i64>(&m, map_hash_i64(k2), k2, 777);
+        map_insert_hashed<i64, i64>(&m, map_hash_i64(k1), k1, 888); // Update existing key
+
+        if map_get_hashed<i64, i64>(&m, map_hash_i64(k1), k1, -1) != 888 {
+            return 1;
+        }
+        if map_get_hashed<i64, i64>(&m, map_hash_i64(k2), k2, -1) != 777 {
+            return 2;
+        }
+        if map_get_hashed<i64, i64>(&m, map_hash_i64(999), 999, -1) != -1 {
+            return 3;
+        }
+        map_free<i64, i64>(&m);
+
+        // 2. Test StrMap<i32>
+        let sm: StrMap<i32> = strmap_new<i32>();
+        strmap_insert<i32>(&sm, "alpha", 1);
+        strmap_insert<i32>(&sm, "beta", 2);
+
+        if !strmap_contains<i32>(&sm, "alpha") || strmap_contains<i32>(&sm, "gamma") {
+            return 4;
+        }
+        if strmap_get<i32>(&sm, "beta", 0) != 2 {
+            return 5;
+        }
+        strmap_free<i32>(&sm);
+
+        return 0;
+    }
+}

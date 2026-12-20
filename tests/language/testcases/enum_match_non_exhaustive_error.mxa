@@ -1,0 +1,19 @@
+
+unit EnumNonExhaustive @target(native) @mode(unsafe, static_types) {
+    enum Color {
+        Red,
+        Green,
+        Blue
+    }
+
+    define choose(color: Color) :: i32 {
+        match color {
+            Color::Red => {
+                return 1;
+            },
+            Color::Green => {
+                return 2;
+            }
+        }
+    }
+}

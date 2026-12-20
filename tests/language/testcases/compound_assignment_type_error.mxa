@@ -1,0 +1,10 @@
+unit CompoundAssignmentTypeError @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let value: i32 = 10;
+
+        value += true;
+
+        return value;
+    }
+}

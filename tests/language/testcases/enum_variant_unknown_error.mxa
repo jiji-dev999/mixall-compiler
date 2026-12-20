@@ -1,0 +1,11 @@
+unit EnumUnknownVariant @target(native) @mode(unsafe, static_types) {
+    enum Color {
+        Red,
+        Green
+    }
+
+    define main() :: i32 {
+        let color: Color = Color::Purple;
+        return 0;
+    }
+}

@@ -1,0 +1,173 @@
+unit SystemInterface @target(native) @mode(unsafe, static_types) {
+
+    // Memory allocation.
+
+    define sys_memory_allocate(size: u64) :: *void {
+        return malloc(size);
+    }
+
+    define sys_memory_allocate_zeroed(
+        count: u64,
+        size: u64
+    ) :: *void {
+        return calloc(count, size);
+    }
+
+    define sys_memory_resize(
+        pointer: *void,
+        new_size: u64
+    ) :: *void {
+        return realloc(pointer, new_size);
+    }
+
+    define sys_memory_release(pointer: *void) {
+        free(pointer);
+    }
+
+    // Memory operations.
+
+    define sys_memory_copy(
+        destination: *void,
+        source: *void,
+        size: u64
+    ) :: *void {
+        return memcpy(destination, source, size);
+    }
+
+    define sys_memory_move(
+        destination: *void,
+        source: *void,
+        size: u64
+    ) :: *void {
+        return memmove(destination, source, size);
+    }
+
+    define sys_memory_set(
+        destination: *void,
+        value: i32,
+        size: u64
+    ) :: *void {
+        return memset(destination, value, size);
+    }
+
+    define sys_memory_compare(
+        first: *void,
+        second: *void,
+        size: u64
+    ) :: i32 {
+        return memcmp(first, second, size);
+    }
+
+    // File and stream operations.
+
+    define sys_read(
+        fd: i32,
+        buffer: *void,
+        count: u64
+    ) :: i64 {
+        return read(fd, buffer, count);
+    }
+
+    define sys_write(
+        fd: i32,
+        buffer: *void,
+        count: u64
+    ) :: i64 {
+        return write(fd, buffer, count);
+    }
+
+    define sys_open(
+        path: *void,
+        flags: i32,
+        mode: i32
+    ) :: i32 {
+        return open(path, flags, mode);
+    }
+
+    define sys_close(fd: i32) :: i32 {
+        return close(fd);
+    }
+
+    // Integer mathematics.
+
+    define sys_math_abs(value: i32) :: i32 {
+        return abs(value);
+    }
+
+    define sys_math_abs_i64(value: i64) :: i64 {
+        return labs(value);
+    }
+
+    // Floating-point mathematics.
+
+    define sys_math_abs_f64(value: f64) :: f64 {
+        return fabs(value);
+    }
+
+    define sys_math_abs_f32(value: f32) :: f32 {
+        return fabsf(value);
+    }
+
+    define sys_math_sqrt(value: f64) :: f64 {
+        return sqrt(value);
+    }
+
+    define sys_math_sqrt_f32(value: f32) :: f32 {
+        return sqrtf(value);
+    }
+
+    define sys_math_power(
+        base: f64,
+        exponent: f64
+    ) :: f64 {
+        return pow(base, exponent);
+    }
+
+    define sys_math_power_f32(
+        base: f32,
+        exponent: f32
+    ) :: f32 {
+        return powf(base, exponent);
+    }
+
+    define sys_math_sin(value: f64) :: f64 {
+        return sin(value);
+    }
+
+    define sys_math_cos(value: f64) :: f64 {
+        return cos(value);
+    }
+
+    define sys_math_tan(value: f64) :: f64 {
+        return tan(value);
+    }
+
+    define sys_math_log(value: f64) :: f64 {
+        return log(value);
+    }
+
+    define sys_math_exp(value: f64) :: f64 {
+        return exp(value);
+    }
+
+    // Time operations.
+
+    define sys_time_now(timestamp: *i64) :: i64 {
+        return time(timestamp);
+    }
+
+    define sys_clock() :: i64 {
+        return clock();
+    }
+
+    define sys_time_difference(
+        end_time: i64,
+        start_time: i64
+    ) :: f64 {
+        return difftime(end_time, start_time);
+    }
+
+    define sys_sleep(seconds: u32) :: u32 {
+        return sleep(seconds);
+    }
+}

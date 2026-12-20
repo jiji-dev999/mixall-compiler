@@ -1,0 +1,47 @@
+
+unit FileIO @target(native) @mode(unsafe, static_types) {
+
+    // Open a file.
+    define file_open(
+        path: *void,
+        flags: i32,
+        mode: i32
+    ) :: i32 {
+        return sys_open(
+            path,
+            flags,
+            mode
+        );
+    }
+
+    // Close an opened file.
+    define file_close(fd: i32) :: i32 {
+        return sys_close(fd);
+    }
+
+    // Read bytes from a file.
+    define file_read(
+        fd: i32,
+        buffer: *void,
+        count: u64
+    ) :: i64 {
+        return sys_read(
+            fd,
+            buffer,
+            count
+        );
+    }
+
+    // Write bytes to a file.
+    define file_write(
+        fd: i32,
+        buffer: *void,
+        count: u64
+    ) :: i64 {
+        return sys_write(
+            fd,
+            buffer,
+            count
+        );
+    }
+}

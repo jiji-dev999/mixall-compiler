@@ -1,0 +1,125 @@
+unit std_string_buf @target(native) @mode(unsafe, static_types) {
+    struct StringBuf {
+        data: *u8,
+        len: u64,
+        cap: u64
+    }
+
+    define strbuf_new() :: StringBuf {
+        let initial_cap: u64 = 16;
+        let raw: *void = memory_allocate(initial_cap);
+        let ptr: *u8 = raw as *u8;
+        ptr[0] = 0;
+        return StringBuf {
+            data: ptr,
+            len: 0,
+            cap: initial_cap
+        };
+    }
+
+    define strbuf_ensure(sb: *StringBuf, extra: u64) {
+        let needed: u64 = (*sb).len + extra + 1;
+        if needed <= (*sb).cap {
+            return;
+        }
+        let new_cap: u64 = (*sb).cap * 2;
+        while new_cap < needed {
+            new_cap *= 2;
+        }
+        let resized: *void = memory_resize((*sb).data as *void, new_cap);
+        (*sb).data = resized as *u8;
+        (*sb).cap = new_cap;
+    }
+
+    define strbuf_push_char(sb: *StringBuf, ch: u8) {
+        strbuf_ensure(sb, 1);
+        let pos: u64 = (*sb).len;
+        (*sb).data[pos] = ch;
+        (*sb).data[pos + 1] = 0;
+        (*sb).len = pos + 1;
+    }
+
+    define strbuf_push_str(sb: *StringBuf, text: string) {
+        let add_len: u64 = strlen(text);
+        if add_len == 0 {
+            return;
+        }
+        strbuf_ensure(sb, add_len);
+        let src: *u8 = text as *u8;
+        let i: u64 = 0;
+        let base: u64 = (*sb).len;
+        while i < add_len {
+            (*sb).data[base + i] = src[i];
+            i += 1;
+        }
+        (*sb).len = base + add_len;
+        (*sb).data[(*sb).len] = 0;
+    }
+
+    define strbuf_as_string(sb: *StringBuf) :: string {
+        return (*sb).data as string;
+    }
+
+    define strbuf_equals_str(sb: *StringBuf, other: string) :: bool {
+        let other_len: u64 = strlen(other);
+        if (*sb).len != other_len {
+            return false;
+        }
+        let other_ptr: *u8 = other as *u8;
+        let i: u64 = 0;
+        while i < other_len {
+            if (*sb).data[i] != other_ptr[i] {
+                return false;
+            }
+            i += 1;
+        }
+        return true;
+    }
+
+    define strbuf_clear(sb: *StringBuf) {
+        (*sb).len = 0;
+        if (*sb).data != (0 as *u8) {
+            (*sb).data[0] = 0;
+        }
+    }
+
+    define strbuf_free(sb: *StringBuf) {
+        if (*sb).data != (0 as *u8) {
+            memory_release((*sb).data as *void);
+            (*sb).data = 0 as *u8;
+        }
+        (*sb).len = 0;
+        (*sb).cap = 0;
+    }
+
+    define str_equals(a: string, b: string) :: bool {
+        let len_a: u64 = strlen(a);
+        let len_b: u64 = strlen(b);
+        if len_a != len_b {
+            return false;
+        }
+        let pa: *u8 = a as *u8;
+        let pb: *u8 = b as *u8;
+        let i: u64 = 0;
+        while i < len_a {
+            if pa[i] != pb[i] {
+                return false;
+            }
+            i += 1;
+        }
+        return true;
+    }
+
+    define str_hash(text: string) :: u64 {
+        let ptr: *u8 = text as *u8;
+        let len: u64 = strlen(text);
+        let hash: u64 = 14695981039346656037;
+        let i: u64 = 0;
+        while i < len {
+            let byte_val: u64 = ptr[i] as u64;
+            hash = (hash * 1099511628211) + byte_val;
+            i += 1;
+        }
+        return hash;
+    }
+}

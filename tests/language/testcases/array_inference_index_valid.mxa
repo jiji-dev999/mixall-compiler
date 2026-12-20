@@ -1,0 +1,10 @@
+unit array_inference_index_valid @target(native) {
+    define main() :: i32 {
+        let values = [10, 20, 30];
+
+        let first: i32 = values[0];
+        let second: i32 = values[1];
+
+        return first + second;
+    }
+}

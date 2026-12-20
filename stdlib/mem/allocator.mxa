@@ -1,0 +1,35 @@
+
+unit MemoryAllocator @target(native) @mode(unsafe, static_types) {
+
+    // Allocate uninitialized memory through the libc allocator.
+    define libc_allocator_allocate(size: u64) :: *void {
+        return memory_allocate(size);
+    }
+
+    // Allocate zero-initialized memory.
+    define libc_allocator_allocate_zeroed(
+        count: u64,
+        element_size: u64
+    ) :: *void {
+        return memory_allocate_zeroed(
+            count,
+            element_size
+        );
+    }
+
+    // Resize an existing allocation.
+    define libc_allocator_resize(
+        pointer: *void,
+        new_size: u64
+    ) :: *void {
+        return memory_resize(
+            pointer,
+            new_size
+        );
+    }
+
+    // Release an allocation.
+    define libc_allocator_release(pointer: *void) {
+        memory_release(pointer);
+    }
+}

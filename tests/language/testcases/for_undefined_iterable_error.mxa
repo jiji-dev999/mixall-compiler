@@ -1,0 +1,9 @@
+unit for_undefined_iterable_error {
+    define main() :: i32 {
+        for item in missing {
+            let result = item;
+        }
+
+        return 0;
+    }
+}

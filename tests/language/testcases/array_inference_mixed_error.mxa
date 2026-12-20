@@ -1,0 +1,8 @@
+unit ArrayInferenceMixedError @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let values = [10, true, 30];
+
+        return 0;
+    }
+}

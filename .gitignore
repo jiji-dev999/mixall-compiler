@@ -1,0 +1,21 @@
+# Compiled binaries and object files
+mixall
+*.o
+*.a
+*.so
+*.out
+
+# Test reports and logs
+reports/
+
+# Temporary export & scratch files
+mixall-compiler_files*.txt
+TO_DO*.txt
+mixall_export*.md
+
+# Editor / OS files
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store

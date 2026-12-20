@@ -1,0 +1,9 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define compute() :: i32 {
+        if (true) {
+            let inner = 20;
+        }
+
+        return inner;
+    }
+}

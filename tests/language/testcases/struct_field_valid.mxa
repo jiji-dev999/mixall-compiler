@@ -1,0 +1,16 @@
+
+unit StructField @target(native) @mode(unsafe, static_types) {
+    struct Player {
+        id: i32,
+        health: i32,
+        speed: f32,
+    }
+
+    define get_health(player: Player) :: i32 {
+        return player.health;
+    }
+
+    define main() :: i32 {
+        return 0;
+    }
+}

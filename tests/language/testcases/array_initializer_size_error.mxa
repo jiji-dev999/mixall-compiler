@@ -1,0 +1,6 @@
+unit array_initializer_size_error {
+    define main() :: i32 {
+        let values: [i32; 3] = [10, 20];
+        return 0;
+    }
+}

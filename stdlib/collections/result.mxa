@@ -1,0 +1,42 @@
+unit std_result @target(native) @mode(unsafe, static_types) {
+    struct Result<T, E> {
+        is_ok: bool,
+        ok_val: T,
+        err_val: E
+    }
+
+    define result_ok<T, E>(val: T, zero_err: E) :: Result<T, E> {
+        return Result<T, E> {
+            is_ok: true,
+            ok_val: val,
+            err_val: zero_err
+        };
+    }
+
+    define result_err<T, E>(zero_val: T, err: E) :: Result<T, E> {
+        return Result<T, E> {
+            is_ok: false,
+            ok_val: zero_val,
+            err_val: err
+        };
+    }
+
+    define result_is_ok<T, E>(res: Result<T, E>) :: bool {
+        return res.is_ok;
+    }
+
+    define result_is_err<T, E>(res: Result<T, E>) :: bool {
+        return !res.is_ok;
+    }
+
+    define result_unwrap_or<T, E>(res: Result<T, E>, fallback: T) :: T {
+        if res.is_ok {
+            return res.ok_val;
+        }
+        return fallback;
+    }
+
+    define result_unwrap_err<T, E>(res: Result<T, E>) :: E {
+        return res.err_val;
+    }
+}

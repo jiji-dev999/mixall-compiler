@@ -1,0 +1,39 @@
+unit VecRuntimeTest @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        let v: Vec<i64> = vec_new<i64>();
+        if !vec_is_empty<i64>(&v) {
+            return 1;
+        }
+
+        vec_push<i64>(&v, 10);
+        vec_push<i64>(&v, 20);
+        vec_push<i64>(&v, 30);
+        vec_push<i64>(&v, 40);
+        vec_push<i64>(&v, 50); // Triggers vector reallocation
+
+        if vec_len<i64>(&v) != 5 {
+            return 2;
+        }
+        if vec_get<i64>(&v, 0) != 10 || vec_get<i64>(&v, 4) != 50 {
+            return 3;
+        }
+
+        vec_set<i64>(&v, 2, 99);
+        if vec_get<i64>(&v, 2) != 99 {
+            return 4;
+        }
+
+        let last: i64 = vec_pop<i64>(&v, -1);
+        if last != 50 || vec_len<i64>(&v) != 4 {
+            return 5;
+        }
+
+        vec_clear<i64>(&v);
+        if !vec_is_empty<i64>(&v) {
+            return 6;
+        }
+
+        vec_free<i64>(&v);
+        return 0;
+    }
+}

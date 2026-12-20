@@ -1,0 +1,20 @@
+unit TimeRuntimeTest @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        let ts: i64 = 0;
+        let now: i64 = time_now(&ts);
+        if now <= 0 || ts != now {
+            return 1;
+        }
+
+        let diff: f64 = time_difference(100, 90);
+        if diff != 10.0 {
+            return 2;
+        }
+
+        let clk: i64 = time_process_clock();
+        if clk < 0 {
+            return 3;
+        }
+        return 0;
+    }
+}

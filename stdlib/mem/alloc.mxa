@@ -1,0 +1,28 @@
+unit MemoryAllocation @target(native) @mode(unsafe, static_types) {
+
+    // Allocate uninitialized memory.
+    define memory_allocate(size: u64) :: *void {
+        return sys_memory_allocate(size);
+    }
+
+    // Allocate zero-initialized memory.
+    define memory_allocate_zeroed(
+        count: u64,
+        size: u64
+    ) :: *void {
+        return sys_memory_allocate_zeroed(count, size);
+    }
+
+    // Resize an existing allocation.
+    define memory_resize(
+        pointer: *void,
+        new_size: u64
+    ) :: *void {
+        return sys_memory_resize(pointer, new_size);
+    }
+
+    // Release allocated memory.
+    define memory_release(pointer: *void) {
+        sys_memory_release(pointer);
+    }
+}

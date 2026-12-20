@@ -1,0 +1,16 @@
+cat > examples/match_duplicate_wildcard_error.mxa <<'EOF'
+unit MatchDuplicateWildcard @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        let value: i32 = 2;
+
+        match value {
+            _ => {
+                return 1;
+            },
+            _ => {
+                return 0;
+            }
+        }
+    }
+}
+EOF

@@ -1,0 +1,61 @@
+
+unit SysLinux @target(native) @mode(unsafe, static_types) {
+
+    // File access modes.
+
+    define linux_open_read_only() :: i32 {
+        return 0;
+    }
+
+    define linux_open_write_only() :: i32 {
+        return 1;
+    }
+
+    define linux_open_read_write() :: i32 {
+        return 2;
+    }
+
+    // File creation and modification flags.
+
+    define linux_open_create() :: i32 {
+        return 64;
+    }
+
+    define linux_open_exclusive() :: i32 {
+        return 128;
+    }
+
+    define linux_open_truncate() :: i32 {
+        return 512;
+    }
+
+    define linux_open_append() :: i32 {
+        return 1024;
+    }
+
+    define linux_open_nonblocking() :: i32 {
+        return 2048;
+    }
+
+    define linux_open_close_on_exec() :: i32 {
+        return 524288;
+    }
+
+    // Common file permission modes.
+
+    define linux_mode_owner_read_write() :: i32 {
+        return 384;
+    }
+
+    define linux_mode_owner_all() :: i32 {
+        return 448;
+    }
+
+    define linux_mode_read_only() :: i32 {
+        return 292;
+    }
+
+    define linux_mode_read_write() :: i32 {
+        return 420;
+    }
+}

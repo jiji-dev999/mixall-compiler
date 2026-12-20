@@ -1,0 +1,16 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let groups = [
+            [
+                "Alpha",
+                "Beta"
+            ],
+            [
+                "Gamma",
+                "Delta"
+            ]
+        ];
+
+        return 0;
+    }
+}

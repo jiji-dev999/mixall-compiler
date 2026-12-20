@@ -1,0 +1,7 @@
+unit char_type_mismatch_error {
+    define main() :: i32 {
+        let letter: i32 = 'A';
+
+        return 0;
+    }
+}

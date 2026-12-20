@@ -1,0 +1,16 @@
+cat > examples/match_type_error.mxa <<'EOF'
+unit MatchTypeError @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        let value: i32 = 2;
+
+        match value {
+            true => {
+                return 1;
+            },
+            _ => {
+                return 0;
+            }
+        }
+    }
+}
+EOF

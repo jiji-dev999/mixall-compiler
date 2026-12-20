@@ -1,0 +1,10 @@
+unit CompoundAssignmentConstError @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        const value: i32 = 10;
+
+        value += 5;
+
+        return value;
+    }
+}

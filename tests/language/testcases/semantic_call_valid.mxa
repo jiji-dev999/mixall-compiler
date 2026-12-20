@@ -1,0 +1,10 @@
+unit core @target(native) @mode(unsafe, static_types) {
+    define add(a: i32, b: i32) :: i32 {
+        return a + b;
+    }
+
+    define compute() :: i32 {
+        let result = add(10, 20);
+        return result;
+    }
+}

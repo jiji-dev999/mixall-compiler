@@ -1,0 +1,11 @@
+unit for_non_array_error {
+    define main() :: i32 {
+        let value = 10;
+
+        for item in value {
+            let result = item;
+        }
+
+        return 0;
+    }
+}

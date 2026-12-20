@@ -1,0 +1,8 @@
+unit ArrayTypeMissingSizeError @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let values: [i32;];
+
+        return 0;
+    }
+}

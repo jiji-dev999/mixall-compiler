@@ -1,0 +1,87 @@
+unit std_vec @target(native) @mode(unsafe, static_types) {
+    struct Vec<T> {
+        data: *T,
+        len: u64,
+        cap: u64
+    }
+
+    define vec_new<T>() :: Vec<T> {
+        let initial_cap: u64 = 4;
+        let bytes: u64 = initial_cap * size_of<T>();
+        let raw: *void = memory_allocate(bytes);
+        return Vec<T> {
+            data: raw as *T,
+            len: 0,
+            cap: initial_cap
+        };
+    }
+
+    define vec_with_capacity<T>(cap: u64) :: Vec<T> {
+        let actual_cap: u64 = cap;
+        if actual_cap == 0 {
+            actual_cap = 4;
+        }
+        let raw: *void = memory_allocate(actual_cap * size_of<T>());
+        return Vec<T> {
+            data: raw as *T,
+            len: 0,
+            cap: actual_cap
+        };
+    }
+
+    define vec_len<T>(v: *Vec<T>) :: u64 {
+        return (*v).len;
+    }
+
+    define vec_is_empty<T>(v: *Vec<T>) :: bool {
+        return (*v).len == 0;
+    }
+
+    define vec_push<T>(v: *Vec<T>, value: T) {
+        if (*v).len >= (*v).cap {
+            let new_cap: u64 = (*v).cap * 2;
+            if new_cap == 0 {
+                new_cap = 4;
+            }
+            let new_bytes: u64 = new_cap * sizeof(T);
+            let resized: *void = memory_resize((*v).data as *void, new_bytes);
+            (*v).data = resized as *T;
+            (*v).cap = new_cap;
+        }
+        let idx: u64 = (*v).len;
+        (*v).data[idx] = value;
+        (*v).len = idx + 1;
+    }
+
+    define vec_get<T>(v: *Vec<T>, index: u64) :: T {
+        return (*v).data[index];
+    }
+
+    define vec_set<T>(v: *Vec<T>, index: u64, value: T) {
+        if index < (*v).len {
+            (*v).data[index] = value;
+        }
+    }
+
+    define vec_pop<T>(v: *Vec<T>, fallback: T) :: T {
+        if (*v).len == 0 {
+            return fallback;
+        }
+        let last_idx: u64 = (*v).len - 1;
+        (*v).len = last_idx;
+        return (*v).data[last_idx];
+    }
+
+    define vec_clear<T>(v: *Vec<T>) {
+        (*v).len = 0;
+    }
+
+    define vec_free<T>(v: *Vec<T>) {
+        if (*v).data != (0 as *T) {
+            memory_release((*v).data as *void);
+            (*v).data = 0 as *T;
+        }
+        (*v).len = 0;
+        (*v).cap = 0;
+    }
+}

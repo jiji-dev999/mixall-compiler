@@ -1,0 +1,9 @@
+unit core {
+    define process() :: MissingType {
+        return 0;
+    }
+
+    define main() :: i32 {
+        return 0;
+    }
+}

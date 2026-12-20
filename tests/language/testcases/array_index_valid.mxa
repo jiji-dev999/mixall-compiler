@@ -1,0 +1,11 @@
+unit ArrayIndexValid @target(native) @mode(unsafe, static_types) {
+
+    define main() :: i32 {
+        let values: [i32; 5];
+
+        let first: i32 = values[0];
+        let second: i32 = values[4];
+
+        return first;
+    }
+}

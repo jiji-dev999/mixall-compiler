@@ -1,0 +1,6 @@
+unit core @target(native) {
+    define main() :: i32 {
+        let first: char = '';
+        return 0;
+    }
+}

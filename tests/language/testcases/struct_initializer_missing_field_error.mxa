@@ -1,0 +1,14 @@
+unit StructMissingInitializerField @target(native) @mode(unsafe, static_types) {
+    struct Player {
+        id: i32,
+        health: i32
+    }
+
+    define main() :: i32 {
+        let player: Player = Player {
+            id: 1
+        };
+
+        return 0;
+    }
+}

@@ -1,0 +1,35 @@
+unit OptionResultStrBufTest @target(native) @mode(unsafe, static_types) {
+    define main() :: i32 {
+        // Option<i32>
+        let a: Option<i32> = some<i32>(42);
+        let b: Option<i32> = none<i32>(0);
+        if !option_is_some<i32>(a) || option_is_some<i32>(b) {
+            return 1;
+        }
+        if option_unwrap_or<i32>(a, 0) != 42 || option_unwrap_or<i32>(b, 99) != 99 {
+            return 2;
+        }
+
+        // Result<i32, i32>
+        let ok_res: Result<i32, i32> = result_ok<i32, i32>(10, 0);
+        let err_res: Result<i32, i32> = result_err<i32, i32>(0, 404);
+        if !result_is_ok<i32, i32>(ok_res) || !result_is_err<i32, i32>(err_res) {
+            return 3;
+        }
+        if result_unwrap_or<i32, i32>(ok_res, 0) != 10 || result_unwrap_err<i32, i32>(err_res) != 404 {
+            return 4;
+        }
+
+        // StringBuf
+        let sb: StringBuf = strbuf_new();
+        strbuf_push_str(&sb, "Mix");
+        strbuf_push_str(&sb, "all");
+        strbuf_push_char(&sb, 33); // '!'
+        if !strbuf_equals_str(&sb, "Mixall!") {
+            return 5;
+        }
+        strbuf_free(&sb);
+
+        return 0;
+    }
+}

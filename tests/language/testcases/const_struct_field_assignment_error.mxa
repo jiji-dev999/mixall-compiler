@@ -1,0 +1,18 @@
+unit ConstStructFieldAssignmentError @target(native) @mode(unsafe, static_types) {
+
+    struct Position {
+        x: i32,
+        y: i32
+    }
+
+    define main() :: i32 {
+        const position: Position = Position {
+            x: 10,
+            y: 20
+        };
+
+        position.x = 50;
+
+        return position.x;
+    }
+}

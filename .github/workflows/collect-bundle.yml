@@ -1,0 +1,25 @@
+name: Collect Source Bundle
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run collect.sh
+        run: |
+          chmod +x collect.sh
+          ./collect_cs.sh
+
+      - name: Upload bundled source file
+        uses: actions/upload-artifact@v4
+        with:
+          name: mixall-compiler-files-bundle
+          path: mixall-compiler_files*.txt
