@@ -21,11 +21,10 @@ jobs:
 
       - name: Build Mixall compiler
         run: |
-          gcc -std=c11 -Wall -Wextra -Wpedantic -I src $(llvm-config --cflags) \
-              src/main.c src/compiler.c src/parser.c src/ast.c src/ast_printer.c \
-              src/lexer.c src/semantic.c src/monomorph.c src/semantic_model.c \
-              src/ir_builder.c src/ir.c src/backend.c src/backend_llvm.c \
-              $(llvm-config --ldflags --libs core native nativecodegen --system-libs) \
+          LLVM_CFG=$(command -v llvm-config || ls /usr/bin/llvm-config-* | sort -V | tail -n1)
+          gcc -std=c11 -I src $($LLVM_CFG --cflags) \
+              src/*.c \
+              $($LLVM_CFG --ldflags --libs core native nativecodegen --system-libs) \
               -o mixall
 
       - name: Upload compiled Mixall binary
@@ -47,16 +46,17 @@ jobs:
         with:
           name: test-results-summary
           path: reports/test-results.tsv
+          if-no-files-found: ignore
 
       - name: Collect logs for failed tests only
         if: steps.run_tests.outcome == 'failure'
         run: |
           mkdir -p failed-logs
-          awk -F'\t' 'NR>1 && $8=="FAIL" {print $1}' reports/test-results.tsv | while read -r id; do
-            if [ -f "reports/logs/${id}.log" ]; then
-              cp "reports/logs/${id}.log" "failed-logs/"
-            fi
-          done
+          if [ -f reports/test-results.tsv ]; then
+            awk -F'\t' 'NR>1 && $8=="FAIL" {print $1}' reports/test-results.tsv | while read -r id; do
+              [ -f "reports/logs/${id}.log" ] && cp "reports/logs/${id}.log" "failed-logs/"
+            done
+          fi
 
       - name: Upload failed test logs
         if: steps.run_tests.outcome == 'failure'
@@ -64,6 +64,7 @@ jobs:
         with:
           name: failed-test-logs
           path: failed-logs/
+          if-no-files-found: ignore
 
       - name: Fail job if tests failed
         if: steps.run_tests.outcome == 'failure'
