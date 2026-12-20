@@ -16,7 +16,7 @@ jobs:
       - name: Run collect.sh
         run: |
           chmod +x collect.sh
-          ./collect_cs.sh
+          ./collect.sh
 
       - name: Upload bundled source file
         uses: actions/upload-artifact@v4
