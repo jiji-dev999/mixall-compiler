@@ -33,6 +33,11 @@ jobs:
           name: mixall-compiler-linux-x64
           path: mixall
 
+      - name: Configure linker for non-PIE object files
+        run: |
+          printf '#!/bin/sh\nexec /usr/bin/gcc -no-pie "$@"\n' | sudo tee /usr/local/bin/gcc > /dev/null
+          sudo chmod +x /usr/local/bin/gcc
+
       - name: Run test suite
         id: run_tests
         continue-on-error: true
